@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vedant Shankar Jha | Portfolio</title>
+<style>
+  :root{
+    --bg: #0d1117;
+    --bg-card: #161b22;
+    --border: #30363d;
+    --cyan: #22d3ee;
+    --cyan-dim: #0e7490;
+    --text: #c9d1d9;
+    --muted: #8b949e;
+    --sidebar-w: 260px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4 { color: #f0f6fc; margin: 0 0 0.4rem 0; }
+
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- LAYOUT ---------- */
+  .layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background-color: var(--bg-card);
+    border-right: 1px solid var(--border);
+    padding: 1.5rem 1.3rem;
+  }
+  .sidebar h3 { margin-bottom: 0.2rem; }
+  .sidebar .caption { color: var(--muted); font-size: 0.85rem; }
+  .sidebar hr { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+  .sidebar .field-label { font-weight: 600; color: #f0f6fc; margin-bottom: 0.1rem; }
+  .sidebar .field-value { color: var(--text); font-size: 0.92rem; margin-bottom: 0.9rem; }
+  .sidebar .connect-title { font-weight: 600; color: #f0f6fc; margin-bottom: 0.4rem; }
+  .sidebar ul { list-style: none; padding: 0; margin: 0 0 0.5rem 0; }
+  .sidebar li { margin-bottom: 0.35rem; }
+  .sidebar .footer-caption { color: var(--muted); font-size: 0.85rem; }
+
+  .main {
+    flex: 1;
+    padding: 2rem 2.4rem 3rem;
+    max-width: 1100px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: 2.2rem 2rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0d1117 0%, #111827 100%);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 { font-size: 2rem; }
+  .hero .tagline { color: var(--cyan); font-size: 1.05rem; font-weight: 500; }
+  .hero .sub { color: var(--muted); margin-top: 0.5rem; }
+
+  /* ---------- METRICS ---------- */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .metric-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .metric-box .num { color: var(--cyan); font-size: 1.8rem; font-weight: 700; }
+  .metric-box .label { color: var(--muted); font-size: 0.85rem; margin-top: 0.2rem; }
+
+  /* ---------- CARDS ---------- */
+  .card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.15s ease;
+  }
+  .card:hover { border-color: var(--cyan-dim); }
+  .card p { margin: 0.5rem 0; }
+  .card ul { margin: 0.5rem 0 0 1.1rem; padding: 0; }
+  .card li { margin-bottom: 0.35rem; }
+  .card .meta { color: var(--muted); }
+
+  .badge {
+    display: inline-block;
+    background-color: rgba(34,211,238,0.1);
+    color: var(--cyan);
+    border: 1px solid var(--cyan-dim);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 0.8rem;
+    margin: 3px 4px 3px 0;
+  }
+
+  /* ---------- TABS ---------- */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    color: var(--muted);
+    padding: 0.6rem 1.1rem;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--cyan);
+    border-color: var(--border);
+    box-shadow: inset 0 -1px 0 var(--bg-card);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .footer-note {
+    text-align: center;
+    color: var(--muted);
+    margin-top: 2rem;
+    font-size: 0.9rem;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 800px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .main { padding: 1.5rem 1.2rem 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ---------- SIDEBAR ---------- -->
+  <aside class="sidebar">
+    <h3>⚡ Vedant Shankar Jha</h3>
+    <div class="caption">ENTC Engineer · Builder · Storyteller</div>
+    <hr>
+    <div class="field-label">📍 Location</div>
+    <div class="field-value">Chhatrapati Sambhajinagar, MH</div>
+    <div class="field-label">🎓 College</div>
+    <div class="field-value">Govt. College of Engineering (GECA)</div>
+    <div class="field-label">📅 Batch</div>
+    <div class="field-value">2029 · B.Tech ENTC, 2nd Year</div>
+    <hr>
+    <div class="connect-title">Connect</div>
+    <ul>
+      <li><a href="#">LinkedIn</a></li>
+      <li><a href="#">GitHub</a></li>
+      <li><a href="#">Email</a></li>
+    </ul>
+    <hr>
+    <div class="footer-caption">🏍️ Rides a Royal Enfield</div>
+  </aside>
+
+  <!-- ---------- MAIN ---------- -->
+  <main class="main">
+
+    <div class="hero">
+      <h1>Vedant Shankar Jha</h1>
+      <div class="tagline">Engineering + Management + Storytelling — building things that scale.</div>
+      <div class="sub">
+        B.Tech ENTC student at GECA (Class of 2029) · Operations Executive, College Pe Charcha ·
+        Students Council Coordinator · Class Representative
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric-box"><div class="num">3+</div><div class="label">Leadership Roles</div></div>
+      <div class="metric-box"><div class="num">2</div><div class="label">Flagship Projects</div></div>
+      <div class="metric-box"><div class="num">1</div><div class="label">Hackathon: ISRO BAH 2026</div></div>
+      <div class="metric-box"><div class="num">100+</div><div class="label">Content Pieces via CPC</div></div>
+    </div>
+
+    <!-- ---------- TABS ---------- -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="about">👤 About</button>
+      <button class="tab-btn" data-tab="projects">🚀 Projects</button>
+      <button class="tab-btn" data-tab="leadership">🧭 Leadership</button>
+      <button class="tab-btn" data-tab="content">🎥 Content & Media</button>
+      <button class="tab-btn" data-tab="skills">🛠️ Skills</button>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="tab-panel active" id="about">
+      <div class="card">
+        <h3>About Me</h3>
+        <p>I'm a second-year ENTC engineering student who enjoys sitting at the intersection of
+        <b>technology, management, and communication</b>. Alongside coursework, I lead operations
+        for a student media initiative, coordinate campus-wide events, and build AI-driven projects
+        for national-level competitions.</p>
+        <p>Long-term, I'm working toward internships in <b>product management / AI-ML</b>,
+        scaling College Pe Charcha, and eventually launching my own venture — while keeping a clean,
+        minimal aesthetic in everything I build.</p>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="tab-panel" id="projects">
+      <div class="card">
+        <h3>BharatClimate Twin — ISRO Build-A-Thon 2026</h3>
+        <span class="badge">Problem Statement 5</span>
+        <span class="badge">ConvLSTM</span>
+        <span class="badge">U-Net</span>
+        <span class="badge">AFNO</span>
+        <span class="badge">INSAT-3D / IMD / MOSDAC</span>
+        <p>An AI-powered digital twin of India's climate system, built entirely on Indian satellite and
+        meteorological datasets, targeting district-level 0.05° resolution. Competed under
+        <b>TeamAntriksh</b> / <b>College Pe Charcha</b>. My focus areas: Innovation, USP, and Features
+        sections of the submission.</p>
+        <p class="meta">Team: Ved, Sudiksha Patil, Vrushabh Khobhare, Mahesh Mhaske (GECA)</p>
+      </div>
+
+      <div class="card">
+        <h3>AarogyaX — Inceptia Hackathon</h3>
+        <span class="badge">StudyCare</span>
+        <span class="badge">DostAI</span>
+        <span class="badge">AayurAI</span>
+        <p>An AI-powered health companion app for rural and student populations in India, built for the
+        Inceptia hackathon hosted by PCCOER and ITSA. Three modules covering study wellness, peer-style
+        AI companionship, and Ayurvedic health guidance.</p>
+        <p class="meta">Team: AAROGYA, led by Mahesh Mhaske</p>
+      </div>
+    </div>
+
+    <!-- LEADERSHIP -->
+    <div class="tab-panel" id="leadership">
+      <div class="card">
+        <h3>Operations Executive — College Pe Charcha</h3>
+        <p>Run operations for CPC's podcast/video content targeting Maharashtra engineering aspirants —
+        including interview scripting, documentary-style college shoots, and MHT-CET exam-prep content.</p>
+      </div>
+      <div class="card">
+        <h3>Students Council Coordinator</h3>
+        <p>Coordinate student council initiatives and cross-department communication at GECA.</p>
+      </div>
+      <div class="card">
+        <h3>Class Representative</h3>
+        <p>Handle official class notices, event logistics, and coordination for events like Antarang,
+        Lakshya, and Wings.</p>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="tab-panel" id="content">
+      <div class="card">
+        <h3>Podcast & Video Work (CPC)</h3>
+        <ul>
+          <li>MHT-CET exam prep podcast — interview scripts & rapid-fire rounds for high-percentile scorers</li>
+          <li>Documentary-style interviews on Maharashtra engineering colleges</li>
+          <li>Feature content with a top MHT-CET ranker from COEP</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="tab-panel" id="skills">
+      <div class="card">
+        <h3>Technical</h3>
+        <span class="badge">Electronics & Telecom</span>
+        <span class="badge">AI/ML Fundamentals</span>
+        <span class="badge">Python</span>
+        <span class="badge">Streamlit</span>
+        <span class="badge">Engineering Drawing</span>
+      </div>
+      <div class="card">
+        <h3>Management & Communication</h3>
+        <span class="badge">Operations</span>
+        <span class="badge">Event Coordination</span>
+        <span class="badge">Content Strategy</span>
+        <span class="badge">Marketing</span>
+        <span class="badge">Mentorship</span>
+      </div>
+    </div>
+
+    <div class="footer-note">Built with ⚡ and HTML</div>
+
+  </main>
+</div>
+
+<script>
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabButtons.forEach(b => b.classList.remove('active'));
+      tabPanels.forEach(p => p.classList.remove('active'));
+
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
